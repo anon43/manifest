@@ -1,0 +1,1287 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Манифестация | Магический помощник</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        dark: '#0f0f17',
+                        purple: {
+                            950: '#1e1b4b',
+                            900: '#2e1a6d',
+                            800: '#4c1d95',
+                            700: '#5b21b6',
+                            600: '#7c3aed',
+                            500: '#8b5cf6',
+                            400: '#a78bfa',
+                            300: '#c4b5fd',
+                            200: '#ddd6fe',
+                            100: '#ede9fe',
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;500;600;700&family=Quicksand:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+        * {
+            font-family: 'Quicksand', sans-serif;
+        }
+        .witch-font {
+            font-family: 'Cinzel', serif;
+        }
+        body {
+            background-color: #0f0f17;
+            color: #e2e8f0;
+            background-image: 
+                radial-gradient(circle at 10% 20%, rgba(76, 29, 149, 0.1) 0%, transparent 20%),
+                radial-gradient(circle at 90% 80%, rgba(139, 92, 246, 0.1) 0%, transparent 20%);
+        }
+        .glass-effect {
+            background: rgba(30, 27, 75, 0.7);
+            backdrop-filter: blur(10px);
+            border: 1px solid rgba(139, 92, 246, 0.2);
+        }
+        .witch-card {
+            background: rgba(23, 23, 42, 0.8);
+            border: 1px solid rgba(139, 92, 246, 0.3);
+            border-radius: 16px;
+            box-shadow: 0 4px 20px rgba(76, 29, 149, 0.3);
+        }
+        .pin-digit {
+            width: 60px;
+            height: 60px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.2s ease;
+            user-select: none;
+            background: rgba(30, 27, 75, 0.7);
+            border: 1px solid rgba(139, 92, 246, 0.3);
+            color: #c4b5fd;
+            font-size: 1.2rem;
+        }
+        .pin-digit:hover {
+            transform: scale(1.05);
+            background: rgba(76, 29, 149, 0.5);
+        }
+        .pin-digit:active {
+            transform: scale(0.95);
+        }
+        .section {
+            display: none;
+        }
+        .active-section {
+            display: block;
+        }
+        .nav-item {
+            transition: all 0.3s ease;
+            border-radius: 12px;
+        }
+        .nav-item.active {
+            background-color: rgba(139, 92, 246, 0.2);
+            color: #c4b5fd;
+            border: 1px solid rgba(139, 92, 246, 0.3);
+        }
+        .moodboard-item {
+            transition: transform 0.3s ease;
+            border-radius: 12px;
+            overflow: hidden;
+        }
+        .moodboard-item:hover {
+            transform: translateY(-5px);
+        }
+        .fade-in {
+            animation: fadeIn 0.5s ease-in;
+        }
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(10px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        .success-checkmark {
+            width: 80px;
+            height: 80px;
+            margin: 0 auto;
+            border-radius: 50%;
+            display: block;
+            stroke-width: 2;
+            stroke: #10b981;
+            stroke-miterlimit: 10;
+            box-shadow: inset 0px 0px 0px #10b981;
+            animation: fill .4s ease-in-out .4s forwards, scale .3s ease-in-out .9s both;
+        }
+        .checkmark-circle {
+            stroke-dasharray: 166;
+            stroke-dashoffset: 166;
+            stroke-width: 2;
+            stroke-miterlimit: 10;
+            stroke: #10b981;
+            fill: none;
+            animation: stroke 0.6s cubic-bezier(0.65, 0, 0.45, 1) forwards;
+        }
+        .checkmark-check {
+            transform-origin: 50% 50%;
+            stroke-dasharray: 48;
+            stroke-dashoffset: 48;
+            animation: stroke 0.3s cubic-bezier(0.65, 0, 0.45, 1) 0.8s forwards;
+        }
+        @keyframes stroke {
+            100% { stroke-dashoffset: 0; }
+        }
+        @keyframes scale {
+            0%, 100% { transform: none; }
+            50% { transform: scale3d(1.1, 1.1, 1); }
+        }
+        @keyframes fill {
+            100% { box-shadow: inset 0px 0px 0px 30px #10b981; }
+        }
+        .crystal-ball {
+            background: radial-gradient(circle at 30% 30%, rgba(139, 92, 246, 0.4), rgba(76, 29, 149, 0.2) 70%);
+            border-radius: 50%;
+            box-shadow: 
+                0 0 20px rgba(139, 92, 246, 0.5),
+                inset 0 0 20px rgba(255, 255, 255, 0.1);
+        }
+        .scroll-container {
+            height: calc(100vh - 140px);
+            overflow-y: auto;
+        }
+        @media (max-width: 768px) {
+            .mobile-hidden {
+                display: none;
+            }
+            .mobile-layout {
+                padding-bottom: 80px;
+            }
+            .scroll-container {
+                height: calc(100vh - 140px);
+            }
+            .mobile-nav-item {
+                width: 50px;
+                height: 50px;
+                display: flex;
+                align-items: center;
+                justify-content: center;
+            }
+            .moodboard-grid {
+                grid-template-columns: repeat(2, 1fr);
+                gap: 12px;
+            }
+        }
+        @media (min-width: 769px) and (max-width: 1024px) {
+            .moodboard-grid {
+                grid-template-columns: repeat(3, 1fr);
+            }
+        }
+        @media (min-width: 1025px) {
+            .moodboard-grid {
+                grid-template-columns: repeat(4, 1fr);
+            }
+        }
+        .belief-item {
+            transition: all 0.3s ease;
+            border-left: 3px solid;
+        }
+        .limiting-belief {
+            border-left-color: #ef4444;
+            background: rgba(239, 68, 68, 0.1);
+        }
+        .supporting-belief {
+            border-left-color: #10b981;
+            background: rgba(16, 185, 129, 0.1);
+        }
+        .moon-phase {
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            background: rgba(139, 92, 246, 0.2);
+            border: 1px solid rgba(139, 92, 246, 0.5);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 0.8rem;
+        }
+        .tarot-card {
+            perspective: 1000px;
+            width: 120px;
+            height: 180px;
+        }
+        .tarot-inner {
+            position: relative;
+            width: 100%;
+            height: 100%;
+            transition: transform 0.6s;
+            transform-style: preserve-3d;
+        }
+        .tarot-card:hover .tarot-inner {
+            transform: rotateY(180deg);
+        }
+        .tarot-front, .tarot-back {
+            position: absolute;
+            width: 100%;
+            height: 100%;
+            backface-visibility: hidden;
+            border-radius: 12px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            flex-direction: column;
+            padding: 10px;
+            text-align: center;
+        }
+        .tarot-front {
+            background: rgba(30, 27, 75, 0.8);
+            border: 1px solid rgba(139, 92, 246, 0.3);
+        }
+        .tarot-back {
+            background: rgba(76, 29, 149, 0.8);
+            border: 1px solid rgba(192, 132, 252, 0.5);
+            transform: rotateY(180deg);
+        }
+        .sparkle {
+            position: absolute;
+            width: 4px;
+            height: 4px;
+            background: white;
+            border-radius: 50%;
+            box-shadow: 0 0 6px 2px rgba(192, 132, 252, 0.8);
+            animation: sparkle 3s infinite;
+        }
+        @keyframes sparkle {
+            0%, 100% { opacity: 0; }
+            50% { opacity: 1; }
+        }
+    </style>
+</head>
+<body class="min-h-screen">
+    <!-- Экран пин-кода -->
+    <div id="pin-screen" class="min-h-screen flex items-center justify-center p-4">
+        <div class="glass-effect rounded-2xl p-8 w-full max-w-md shadow-2xl">
+            <div class="text-center mb-8">
+                <div class="crystal-ball w-20 h-20 mx-auto mb-4 flex items-center justify-center">
+                    <i class="fas fa-moon text-purple-300 text-2xl"></i>
+                </div>
+                <h1 class="text-3xl font-bold witch-font text-purple-200">Манифестация</h1>
+                <p class="text-purple-300 mt-2" id="pin-subtitle">Введите магический код доступа</p>
+            </div>
+            
+            <div class="flex justify-center space-x-4 mb-8">
+                <div class="w-4 h-4 rounded-full border-2 border-purple-500 digit-indicator" data-index="0"></div>
+                <div class="w-4 h-4 rounded-full border-2 border-purple-500 digit-indicator" data-index="1"></div>
+                <div class="w-4 h-4 rounded-full border-2 border-purple-500 digit-indicator" data-index="2"></div>
+                <div class="w-4 h-4 rounded-full border-2 border-purple-500 digit-indicator" data-index="3"></div>
+            </div>
+            
+            <div class="grid grid-cols-3 gap-4 max-w-xs mx-auto">
+                <div class="pin-digit" data-digit="1">1</div>
+                <div class="pin-digit" data-digit="2">2</div>
+                <div class="pin-digit" data-digit="3">3</div>
+                <div class="pin-digit" data-digit="4">4</div>
+                <div class="pin-digit" data-digit="5">5</div>
+                <div class="pin-digit" data-digit="6">6</div>
+                <div class="pin-digit" data-digit="7">7</div>
+                <div class="pin-digit" data-digit="8">8</div>
+                <div class="pin-digit" data-digit="9">9</div>
+                <div class="pin-digit bg-transparent border-0"></div>
+                <div class="pin-digit" data-digit="0">0</div>
+                <div class="pin-digit bg-red-900 border-red-700 text-red-300" id="backspace">
+                    <i class="fas fa-arrow-left"></i>
+                </div>
+            </div>
+            
+            <div class="mt-8 text-center">
+                <button id="reset-pin" class="text-sm text-purple-400 hover:text-purple-300 transition">Забыли магический код?</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Основное приложение -->
+    <div id="app" class="hidden">
+        <!-- Навигация для ПК -->
+        <nav class="glass-effect p-4 shadow-lg mobile-hidden">
+            <div class="container mx-auto flex justify-between items-center">
+                <h1 class="text-xl font-bold witch-font text-purple-200 flex items-center">
+                    <i class="fas fa-moon text-purple-400 mr-2"></i>Манифестация
+                </h1>
+                <div class="flex space-x-2">
+                    <div class="nav-item px-4 py-2 cursor-pointer active" data-section="about">
+                        <i class="fas fa-book-spells mr-2"></i>О магии манифестации
+                    </div>
+                    <div class="nav-item px-4 py-2 cursor-pointer" data-section="manifest">
+                        <i class="fas fa-scroll mr-2"></i>Мои заклинания
+                    </div>
+                    <div class="nav-item px-4 py-2 cursor-pointer" data-section="beliefs">
+                        <i class="fas fa-brain mr-2"></i>Убеждения
+                    </div>
+                    <div class="nav-item px-4 py-2 cursor-pointer" data-section="moodboard">
+                        <i class="fas fa-crystal-ball mr-2"></i>Мудборд
+                    </div>
+                    <div class="nav-item px-4 py-2 cursor-pointer" data-section="settings">
+                        <i class="fas fa-hat-wizard mr-2"></i>Настройки
+                    </div>
+                </div>
+            </div>
+        </nav>
+
+        <!-- Навигация для мобильных -->
+        <div class="fixed bottom-0 left-0 right-0 glass-effect p-3 flex justify-around items-center shadow-lg md:hidden z-10">
+            <div class="nav-item mobile-nav-item flex flex-col items-center rounded-xl cursor-pointer active" data-section="about">
+                <i class="fas fa-star-and-crescent text-purple-300"></i>
+            </div>
+            <div class="nav-item mobile-nav-item flex flex-col items-center rounded-xl cursor-pointer" data-section="manifest">
+                <i class="fas fa-scroll text-xl"></i>
+            </div>
+            <div class="nav-item mobile-nav-item flex flex-col items-center rounded-xl cursor-pointer" data-section="beliefs">
+                <i class="fas fa-brain text-xl"></i>
+            </div>
+            <div class="nav-item mobile-nav-item flex flex-col items-center rounded-xl cursor-pointer" data-section="moodboard">
+                <i class="fas fa-images text-xl"></i>
+            </div>
+            <div class="nav-item mobile-nav-item flex flex-col items-center rounded-xl cursor-pointer" data-section="settings">
+                <i class="fas fa-hat-wizard text-xl"></i>
+            </div>
+        </div>
+
+        <!-- Основной контент -->
+        <main class="container mx-auto py-6 px-4 mobile-layout">
+            <div class="scroll-container overflow-y-auto px-2">
+                <!-- Секция "О магии манифестации" -->
+                <section id="about" class="section active-section fade-in">
+                    <div class="max-w-4xl mx-auto">
+                        <h2 class="text-3xl font-bold witch-font text-purple-200 mb-6">Магия манифестации</h2>
+                        
+                        <div class="witch-card p-6 mb-8">
+                            <p class="text-lg text-purple-100 mb-4">
+                                Манифестация — это древняя магическая практика привлечения желаемого через фокусировку намерения, 
+                                визуализацию и энергетическое выравнивание с желаемым результатом.
+                            </p>
+                            <p class="text-purple-200">
+                                Как и в любой магии, здесь важны чистота намерения, сила воли и вера в результат. 
+                                Ваши мысли и эмоции создают энергетические паттерны, которые притягивают соответствующие события.
+                            </p>
+                        </div>
+                        
+                        <h3 class="text-2xl font-bold witch-font text-purple-200 mb-6">Этапы магической манифестации</h3>
+                        
+                        <div class="grid md:grid-cols-2 gap-6 mb-10">
+                            <div class="witch-card p-5">
+                                <div class="flex items-center mb-4">
+                                    <div class="moon-phase mr-4">
+                                        <i class="fas fa-star-and-crescent text-purple-300"></i>
+                                    </div>
+                                    <h4 class="font-semibold text-lg text-purple-200">1. Четкое формулирование</h4>
+                                </div>
+                                <p class="text-purple-200 text-sm">Сформулируйте желание как уже свершившийся факт. Будьте конкретны и используйте настоящее время.</p>
+                            </div>
+                            
+                            <div class="witch-card p-5">
+                                <div class="flex items-center mb-4">
+                                    <div class="moon-phase mr-4">
+                                        <i class="fas fa-eye text-purple-300"></i>
+                                    </div>
+                                    <h4 class="font-semibold text-lg text-purple-200">2. Энергетическая визуализация</h4>
+                                </div>
+                                <p class="text-purple-200 text-sm">Представьте, что желаемое уже сбылось. Прочувствуйте эмоции, ощущения, окружение.</p>
+                            </div>
+                            
+                            <div class="witch-card p-5">
+                                <div class="flex items-center mb-4">
+                                    <div class="moon-phase mr-4">
+                                        <i class="fas fa-heart text-purple-300"></i>
+                                    </div>
+                                    <h4 class="font-semibold text-lg text-purple-200">3. Эмоциональное подключение</h4>
+                                </div>
+                                <p class="text-purple-200 text-sm">Испытывайте радость и благодарность, как будто желаемое уже осуществилось.</p>
+                            </div>
+                            
+                            <div class="witch-card p-5">
+                                <div class="flex items-center mb-4">
+                                    <div class="moon-phase mr-4">
+                                        <i class="fas fa-hand-sparkles text-purple-300"></i>
+                                    </div>
+                                    <h4 class="font-semibold text-lg text-purple-200">4. Действие и отпускание</h4>
+                                </div>
+                                <p class="text-purple-200 text-sm">Совершайте шаги к цели, но не цепляйтесь за результат. Доверьтесь вселенной.</p>
+                            </div>
+                        </div>
+                        
+                        <div class="witch-card p-6 border-l-4 border-purple-500">
+                            <h3 class="font-semibold text-xl text-purple-200 mb-4 witch-font">Магические советы</h3>
+                            <ul class="text-purple-200 space-y-3">
+                                <li class="flex items-start">
+                                    <i class="fas fa-cauldron text-purple-400 mt-1 mr-3"></i>
+                                    <span>Работайте с фазами луны: новолуние - для новых начинаний, полнолуние - для усиления намерений</span>
+                                </li>
+                                <li class="flex items-start">
+                                    <i class="fas fa-feather-alt text-purple-400 mt-1 mr-3"></i>
+                                    <span>Создайте мудборд с изображениями и символами, которые резонируют с вашими желаниями</span>
+                                </li>
+                                <li class="flex items-start">
+                                    <i class="fas fa-gem text-purple-400 mt-1 mr-3"></i>
+                                    <span>Используйте кристаллы и свечи для создания магической атмосферы во время визуализации</span>
+                                </li>
+                                <li class="flex items-start">
+                                    <i class="fas fa-book text-purple-400 mt-1 mr-3"></i>
+                                    <span>Ведите гримуар благодарности за уже проявленные желания</span>
+                                </li>
+                            </ul>
+                        </div>
+
+                        <div class="mt-10">
+                            <h3 class="text-2xl font-bold witch-font text-purple-200 mb-6">Карты манифестации</h3>
+                            <div class="flex flex-wrap justify-center gap-6">
+                                <div class="tarot-card">
+                                    <div class="tarot-inner">
+                                        <div class="tarot-front">
+                                            <i class="fas fa-sun text-yellow-400 text-2xl mb-2"></i>
+                                            <p class="text-xs font-bold">Солнце</p>
+                                        </div>
+                                        <div class="tarot-back">
+                                            <p class="text-xs">Успех, радость, изобилие</p>
+                                        </div>
+                                    </div>
+                                </div>
+                                <div class="tarot-card">
+                                    <div class="tarot-inner">
+                                        <div class="tarot-front">
+                                            <i class="fas fa-star text-purple-400 text-2xl mb-2"></i>
+                                            <p class="text-xs font-bold">Звезда</p>
+                                        </div>
+                                        <div class="tarot-back">
+                                            <p class="text-xs">Надежда, вдохновение, духовность</p>
+                                        </div>
+                                    </div>
+                                </div>
+                                <div class="tarot-card">
+                                    <div class="tarot-inner">
+                                        <div class="tarot-front">
+                                            <i class="fas fa-crown text-yellow-300 text-2xl mb-2"></i>
+                                            <p class="text-xs font-bold">Императрица</p>
+                                        </div>
+                                        <div class="tarot-back">
+                                            <p class="text-xs">Изобилие, творчество, плодородие</p>
+                                        </div>
+                                    </div>
+                                </div>
+                                <div class="tarot-card">
+                                    <div class="tarot-inner">
+                                        <div class="tarot-front">
+                                            <i class="fas fa-gem text-cyan-300 text-2xl mb-2"></i>
+                                            <p class="text-xs font-bold">Пентакли</p>
+                                        </div>
+                                        <div class="tarot-back">
+                                            <p class="text-xs">Материальное благополучие, процветание</p>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- Секция манифестации желаний -->
+                <section id="manifest" class="section fade-in">
+                    <div class="max-w-3xl mx-auto">
+                        <h2 class="text-3xl font-bold witch-font text-purple-200 mb-6">Мои заклинания</h2>
+                        
+                        <div class="witch-card p-6 mb-8">
+                            <form id="manifestation-form">
+                                <div class="mb-5">
+                                    <label class="block text-purple-200 mb-2 font-medium" for="desire">Мое заклинание</label>
+                                    <textarea id="desire" class="w-full px-4 py-3 bg-gray-900 border border-purple-800 rounded-xl focus:outline-none focus:ring-2 focus:ring-purple-600 focus:border-purple-500 transition text-purple-100" rows="3" placeholder="Опишите детально то, что хотите привлечь в свою жизнь..."></textarea>
+                                </div>
+                                <div class="mb-5">
+                                    <label class="block text-purple-200 mb-2 font-medium" for="emotion">Энергетические вибрации</label>
+                                    <input type="text" id="emotion" class="w-full px-4 py-3 bg-gray-900 border border-purple-800 rounded-xl focus:outline-none focus:ring-2 focus:ring-purple-600 focus:border-purple-500 transition text-purple-100" placeholder="Радость, благодарность, уверенность...">
+                                </div>
+                                <button type="submit" class="w-full bg-purple-800 text-purple-100 py-3 rounded-xl font-medium hover:bg-purple-700 transition shadow-lg">
+                                    <i class="fas fa-magic mr-2"></i>Закрепить заклинание
+                                </button>
+                            </form>
+                        </div>
+                        
+                        <div id="manifestations-list" class="space-y-5">
+                            <!-- Манифестации будут добавляться сюда динамически -->
+                        </div>
+                    </div>
+                </section>
+
+                <!-- Секция убеждений -->
+                <section id="beliefs" class="section fade-in">
+                    <div class="max-w-4xl mx-auto">
+                        <h2 class="text-3xl font-bold witch-font text-purple-200 mb-6">Магия убеждений</h2>
+                        
+                        <div class="witch-card p-6 mb-8">
+                            <h3 class="text-xl font-bold text-purple-200 mb-4">Как убеждения влияют на манифестацию</h3>
+                            <p class="text-purple-200 mb-4">
+                                Ваши убеждения создают энергетический фильтр, через который проходят ваши намерения. 
+                                Ограничивающие убеждения блокируют поток изобилия, тогда как поддерживающие — усиливают его.
+                            </p>
+                            <div class="grid md:grid-cols-2 gap-6 mt-6">
+                                <div class="p-4 rounded-xl bg-red-900 bg-opacity-20 border border-red-800">
+                                    <h4 class="font-bold text-red-300 mb-2">Ограничивающие убеждения</h4>
+                                    <p class="text-red-200 text-sm">"Я не достоин", "У меня не получится", "Деньги — это зло"</p>
+                                </div>
+                                <div class="p-4 rounded-xl bg-green-900 bg-opacity-20 border border-green-800">
+                                    <h4 class="font-bold text-green-300 mb-2">Поддерживающие убеждения</h4>
+                                    <p class="text-green-200 text-sm">"Я достоин изобилия", "Вселенная поддерживает меня", "Я притягиваю возможности"</p>
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <div class="grid md:grid-cols-2 gap-8">
+                            <!-- Ограничивающие убеждения -->
+                            <div class="witch-card p-6">
+                                <h3 class="text-xl font-bold text-red-300 mb-4 flex items-center">
+                                    <i class="fas fa-ban mr-2"></i>Ограничивающие убеждения
+                                </h3>
+                                <form id="limiting-belief-form" class="mb-6">
+                                    <div class="mb-4">
+                                        <label class="block text-purple-200 mb-2" for="limiting-belief">Мое ограничивающее убеждение:</label>
+                                        <input type="text" id="limiting-belief" class="w-full px-4 py-3 bg-gray-900 border border-purple-800 rounded-xl focus:outline-none focus:ring-2 focus:ring-purple-600 text-purple-100" placeholder="Например: Я не заслуживаю успеха...">
+                                    </div>
+                                    <button type="submit" class="w-full bg-red-800 text-red-100 py-3 rounded-xl font-medium hover:bg-red-700 transition shadow-lg">
+                                        <i class="fas fa-plus-circle mr-2"></i>Добавить ограничивающее убеждение
+                                    </button>
+                                </form>
+                                
+                                <div>
+                                    <h4 class="font-semibold mb-3 text-purple-200">Список ограничивающих убеждений:</h4>
+                                    <ul id="limiting-beliefs-list" class="space-y-3">
+                                        <!-- Ограничивающие убеждения будут добавляться сюда -->
+                                    </ul>
+                                </div>
+                            </div>
+
+                            <!-- Поддерживающие убеждения -->
+                            <div class="witch-card p-6">
+                                <h3 class="text-xl font-bold text-green-300 mb-4 flex items-center">
+                                    <i class="fas fa-check-circle mr-2"></i>Поддерживающие убеждения
+                                </h3>
+                                <form id="supportive-belief-form" class="mb-6">
+                                    <div class="mb-4">
+                                        <label class="block text-purple-200 mb-2" for="supportive-belief">Мое поддерживающее убеждение:</label>
+                                        <input type="text" id="supportive-belief" class="w-full px-4 py-3 bg-gray-900 border border-purple-800 rounded-xl focus:outline-none focus:ring-2 focus:ring-purple-600 text-purple-100" placeholder="Например: Я достоин успеха и изобилия...">
+                                    </div>
+                                    <button type="submit" class="w-full bg-green-800 text-green-100 py-3 rounded-xl font-medium hover:bg-green-700 transition shadow-lg">
+                                        <i class="fas fa-plus-circle mr-2"></i>Добавить поддерживающее убеждение
+                                    </button>
+                                </form>
+                                
+                                <div>
+                                    <h4 class="font-semibold mb-3 text-purple-200">Список поддерживающих убеждений:</h4>
+                                    <ul id="supportive-beliefs-list" class="space-y-3">
+                                        <!-- Поддерживающие убеждения будут добавляться сюда -->
+                                    </ul>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- Секция мудборда -->
+                <section id="moodboard" class="section fade-in">
+                    <div class="max-w-5xl mx-auto">
+                        <h2 class="text-3xl font-bold witch-font text-purple-200 mb-6">Магический мудборд</h2>
+                        
+                        <div class="witch-card p-6 mb-8">
+                            <p class="text-purple-200 mb-4">Создайте коллаж из изображений, которые резонируют с вашими желаниями. Добавляйте метки с целями для усиления манифестации.</p>
+                            
+                            <div class="flex items-center justify-center w-full mb-4">
+                                <label for="image-upload" class="flex flex-col items-center justify-center w-full h-32 border-2 border-dashed border-purple-700 rounded-xl cursor-pointer bg-gray-900 hover:bg-purple-900 hover:bg-opacity-20 transition">
+                                    <div class="flex flex-col items-center justify-center pt-5 pb-6">
+                                        <i class="fas fa-cloud-upload-alt text-purple-400 text-2xl mb-2"></i>
+                                        <p class="text-sm text-purple-300"><span class="font-semibold">Нажмите для загрузки</span> или перетащите изображение</p>
+                                    </div>
+                                    <input id="image-upload" type="file" class="hidden" accept="image/*" multiple>
+                                </label>
+                            </div>
+                            
+                            <div class="mb-4">
+                                <label class="block text-purple-200 mb-2" for="image-label">Метка для изображения (цель):</label>
+                                <input type="text" id="image-label" class="w-full px-4 py-2 bg-gray-900 border border-purple-800 rounded-lg focus:outline-none focus:ring-2 focus:ring-purple-600 text-purple-100" placeholder="Например: Путешествие в Японию, Новая работа...">
+                            </div>
+                            
+                            <div class="flex flex-col md:flex-row space-y-4 md:space-y-0 md:space-x-4">
+                                <button id="create-collection" class="bg-purple-800 text-purple-100 py-2 px-4 rounded-lg font-medium hover:bg-purple-700 transition">
+                                    <i class="fas fa-folder-plus mr-2"></i>Создать коллекцию
+                                </button>
+                                <select id="collection-select" class="bg-gray-900 border border-purple-800 rounded-lg px-4 py-2 text-purple-100 focus:outline-none focus:ring-2 focus:ring-purple-600">
+                                    <option value="default">Основная коллекция</option>
+                                </select>
+                            </div>
+                        </div>
+                        
+                        <div id="moodboard-grid" class="moodboard-grid gap-4">
+                            <!-- Изображения будут добавляться сюда динамически -->
+                        </div>
+                    </div>
+                </section>
+
+                <!-- Секция настроек -->
+                <section id="settings" class="section fade-in">
+                    <div class="max-w-2xl mx-auto">
+                        <h2 class="text-3xl font-bold witch-font text-purple-200 mb-6">Магические настройки</h2>
+                        
+                        <div class="witch-card p-6 mb-8">
+                            <h3 class="text-xl font-semibold text-purple-200 mb-4">Изменить магический код</h3>
+                            
+                            <div class="flex justify-center space-x-4 mb-6">
+                                <div class="w-4 h-4 rounded-full border-2 border-purple-500 new-digit-indicator" data-index="0"></div>
+                                <div class="w-4 h-4 rounded-full border-2 border-purple-500 new-digit-indicator" data-index="1"></div>
+                                <div class="w-4 h-4 rounded-full border-2 border-purple-500 new-digit-indicator" data-index="2"></div>
+                                <div class="w-4 h-4 rounded-full border-2 border-purple-500 new-digit-indicator" data-index="3"></div>
+                            </div>
+                            
+                            <div class="grid grid-cols-3 gap-4 max-w-xs mx-auto mb-6">
+                                <div class="pin-digit new-pin-digit" data-digit="1">1</div>
+                                <div class="pin-digit new-pin-digit" data-digit="2">2</div>
+                                <div class="pin-digit new-pin-digit" data-digit="3">3</div>
+                                <div class="pin-digit new-pin-digit" data-digit="4">4</div>
+                                <div class="pin-digit new-pin-digit" data-digit="5">5</div>
+                                <div class="pin-digit new-pin-digit" data-digit="6">6</div>
+                                <div class="pin-digit new-pin-digit" data-digit="7">7</div>
+                                <div class="pin-digit new-pin-digit" data-digit="8">8</div>
+                                <div class="pin-digit new-pin-digit" data-digit="9">9</div>
+                                <div class="pin-digit bg-transparent border-0"></div>
+                                <div class="pin-digit new-pin-digit" data-digit="0">0</div>
+                                <div class="pin-digit bg-red-900 border-red-700 text-red-300" id="new-backspace">
+                                    <i class="fas fa-arrow-left"></i>
+                                </div>
+                            </div>
+                            
+                            <button id="save-new-pin" class="w-full bg-purple-800 text-purple-100 py-3 rounded-xl font-medium hover:bg-purple-700 transition shadow-lg disabled:opacity-50 disabled:cursor-not-allowed" disabled>
+                                Сохранить новый магический код
+                            </button>
+                        </div>
+                        
+                        <div class="witch-card p-6">
+                            <h3 class="text-xl font-semibold text-purple-200 mb-4">О гримуаре</h3>
+                            <p class="text-purple-200 mb-2">Версия 1.0</p>
+                            <p class="text-purple-200">Магический гримуар для манифестации желаний и работы с энергией.</p>
+                        </div>
+                    </div>
+                </section>
+            </div>
+        </main>
+    </div>
+
+    <script>
+        // Данные приложения
+        let appData = JSON.parse(localStorage.getItem('witchManifestationApp')) || {
+            pin: null,
+            manifestations: [],
+            limitingBeliefs: [],
+            supportiveBeliefs: [],
+            moodboard: [],
+            collections: ['Основная коллекция']
+        };
+
+        // Состояние приложения
+        let currentPin = '';
+        let newPin = '';
+        let currentSection = 'about';
+        let currentCollection = 'Основная коллекция';
+        let currentImageLabel = '';
+
+        // Элементы DOM
+        const pinScreen = document.getElementById('pin-screen');
+        const app = document.getElementById('app');
+        const pinSubtitle = document.getElementById('pin-subtitle');
+        const digitIndicators = document.querySelectorAll('.digit-indicator');
+        const pinDigits = document.querySelectorAll('.pin-digit[data-digit]');
+        const backspaceBtn = document.getElementById('backspace');
+        const resetPinBtn = document.getElementById('reset-pin');
+        const navItems = document.querySelectorAll('.nav-item');
+        const sections = document.querySelectorAll('.section');
+        const manifestationForm = document.getElementById('manifestation-form');
+        const manifestationsList = document.getElementById('manifestations-list');
+        const limitingBeliefForm = document.getElementById('limiting-belief-form');
+        const limitingBeliefsList = document.getElementById('limiting-beliefs-list');
+        const supportiveBeliefForm = document.getElementById('supportive-belief-form');
+        const supportiveBeliefsList = document.getElementById('supportive-beliefs-list');
+        const imageUpload = document.getElementById('image-upload');
+        const imageLabel = document.getElementById('image-label');
+        const moodboardGrid = document.getElementById('moodboard-grid');
+        const createCollectionBtn = document.getElementById('create-collection');
+        const collectionSelect = document.getElementById('collection-select');
+        const newPinDigits = document.querySelectorAll('.new-pin-digit');
+        const newDigitIndicators = document.querySelectorAll('.new-digit-indicator');
+        const newBackspaceBtn = document.getElementById('new-backspace');
+        const saveNewPinBtn = document.getElementById('save-new-pin');
+
+        // Инициализация приложения
+        document.addEventListener('DOMContentLoaded', function() {
+            // Если пин-код еще не установлен
+            if (!appData.pin) {
+                pinSubtitle.textContent = 'Установите магический код для защиты гримуара';
+            }
+            
+            // Загружаем данные
+            renderManifestations();
+            renderBeliefs();
+            renderMoodboard();
+            renderCollections();
+            
+            // Добавляем случайные искорки для магического эффекта
+            createSparkles();
+            
+            // Обработчики событий для навигации
+            navItems.forEach(item => {
+                item.addEventListener('click', function() {
+                    const section = this.getAttribute('data-section');
+                    switchSection(section);
+                    
+                    // Обновляем активный элемент навигации
+                    navItems.forEach(nav => nav.classList.remove('active'));
+                    this.classList.add('active');
+                });
+            });
+            
+            // Обработчики для пин-кода
+            pinDigits.forEach(digit => {
+                digit.addEventListener('click', function() {
+                    if (currentPin.length < 4) {
+                        currentPin += this.getAttribute('data-digit');
+                        updatePinIndicators();
+                        
+                        // Если введено 4 цифры
+                        if (currentPin.length === 4) {
+                            // Если пин еще не установлен
+                            if (!appData.pin) {
+                                appData.pin = currentPin;
+                                saveAppData();
+                                showSuccessMessage();
+                                setTimeout(() => {
+                                    pinScreen.classList.add('hidden');
+                                    app.classList.remove('hidden');
+                                }, 1500);
+                            } 
+                            // Если пин установлен и мы его проверяем
+                            else if (appData.pin === currentPin) {
+                                pinScreen.classList.add('hidden');
+                                app.classList.remove('hidden');
+                            } 
+                            // Неверный пин
+                            else {
+                                showErrorMessage();
+                                currentPin = '';
+                                updatePinIndicators();
+                            }
+                        }
+                    }
+                });
+            });
+            
+            // Обработчик backspace для пин-кода
+            backspaceBtn.addEventListener('click', function() {
+                if (currentPin.length > 0) {
+                    currentPin = currentPin.slice(0, -1);
+                    updatePinIndicators();
+                }
+            });
+            
+            // Сброс пин-кода
+            resetPinBtn.addEventListener('click', function() {
+                if (confirm('Это заклинание удалит все ваши данные. Продолжить?')) {
+                    localStorage.removeItem('witchManifestationApp');
+                    location.reload();
+                }
+            });
+            
+            // Обработчик формы манифестации
+            manifestationForm.addEventListener('submit', function(e) {
+                e.preventDefault();
+                
+                const desire = document.getElementById('desire').value;
+                const emotion = document.getElementById('emotion').value;
+                
+                if (desire.trim() === '') {
+                    showNotification('Пожалуйста, опишите ваше заклинание', 'error');
+                    return;
+                }
+                
+                const manifestation = {
+                    id: Date.now(),
+                    desire,
+                    emotion,
+                    date: new Date().toLocaleDateString('ru-RU'),
+                    completed: false
+                };
+                
+                appData.manifestations.push(manifestation);
+                saveAppData();
+                renderManifestations();
+                
+                // Очистка формы
+                manifestationForm.reset();
+                
+                // Показать уведомление
+                showNotification('Заклинание добавлено!', 'success');
+            });
+            
+            // Обработчик формы ограничивающих убеждений
+            limitingBeliefForm.addEventListener('submit', function(e) {
+                e.preventDefault();
+                
+                const belief = document.getElementById('limiting-belief').value;
+                
+                if (belief.trim() === '') {
+                    showNotification('Пожалуйста, введите ограничивающее убеждение', 'error');
+                    return;
+                }
+                
+                appData.limitingBeliefs.push({
+                    id: Date.now(),
+                    text: belief,
+                    date: new Date().toLocaleDateString('ru-RU')
+                });
+                
+                saveAppData();
+                renderBeliefs();
+                limitingBeliefForm.reset();
+                showNotification('Ограничивающее убеждение добавлено', 'info');
+            });
+            
+            // Обработчик формы поддерживающих убеждений
+            supportiveBeliefForm.addEventListener('submit', function(e) {
+                e.preventDefault();
+                
+                const belief = document.getElementById('supportive-belief').value;
+                
+                if (belief.trim() === '') {
+                    showNotification('Пожалуйста, введите поддерживающее убеждение', 'error');
+                    return;
+                }
+                
+                appData.supportiveBeliefs.push({
+                    id: Date.now(),
+                    text: belief,
+                    date: new Date().toLocaleDateString('ru-RU')
+                });
+                
+                saveAppData();
+                renderBeliefs();
+                supportiveBeliefForm.reset();
+                showNotification('Поддерживающее убеждение добавлено', 'success');
+            });
+            
+            // Обработчик загрузки изображений
+            imageUpload.addEventListener('change', function(e) {
+                const files = e.target.files;
+                const label = imageLabel.value || 'Без названия';
+                
+                for (let i = 0; i < files.length; i++) {
+                    const file = files[i];
+                    
+                    if (file.type.match('image.*')) {
+                        const reader = new FileReader();
+                        
+                        reader.onload = function(e) {
+                            const imageData = {
+                                id: Date.now() + i,
+                                data: e.target.result,
+                                label: label,
+                                collection: currentCollection
+                            };
+                            
+                            appData.moodboard.push(imageData);
+                            saveAppData();
+                            renderMoodboard();
+                        };
+                        
+                        reader.readAsDataURL(file);
+                    }
+                }
+                
+                // Сброс input
+                imageUpload.value = '';
+                imageLabel.value = '';
+            });
+            
+            // Создание новой коллекции
+            createCollectionBtn.addEventListener('click', function() {
+                const collectionName = prompt('Введите название новой коллекции:');
+                if (collectionName && collectionName.trim() !== '') {
+                    if (!appData.collections.includes(collectionName)) {
+                        appData.collections.push(collectionName);
+                        saveAppData();
+                        renderCollections();
+                        currentCollection = collectionName;
+                        collectionSelect.value = collectionName;
+                        showNotification(`Коллекция "${collectionName}" создана`, 'success');
+                    } else {
+                        showNotification('Коллекция с таким названием уже существует', 'error');
+                    }
+                }
+            });
+            
+            // Смена коллекции
+            collectionSelect.addEventListener('change', function() {
+                currentCollection = this.value;
+                renderMoodboard();
+            });
+            
+            // Обработчики для нового пин-кода
+            newPinDigits.forEach(digit => {
+                digit.addEventListener('click', function() {
+                    if (newPin.length < 4) {
+                        newPin += this.getAttribute('data-digit');
+                        updateNewPinIndicators();
+                        
+                        if (newPin.length === 4) {
+                            saveNewPinBtn.disabled = false;
+                        }
+                    }
+                });
+            });
+            
+            // Обработчик backspace для нового пин-кода
+            newBackspaceBtn.addEventListener('click', function() {
+                if (newPin.length > 0) {
+                    newPin = newPin.slice(0, -1);
+                    updateNewPinIndicators();
+                    
+                    if (newPin.length < 4) {
+                        saveNewPinBtn.disabled = true;
+                    }
+                }
+            });
+            
+            // Сохранение нового пин-кода
+            saveNewPinBtn.addEventListener('click', function() {
+                appData.pin = newPin;
+                saveAppData();
+                newPin = '';
+                updateNewPinIndicators();
+                saveNewPinBtn.disabled = true;
+                showNotification('Магический код успешно изменен!', 'success');
+            });
+        });
+
+        // Функции
+        function updatePinIndicators() {
+            digitIndicators.forEach((indicator, index) => {
+                if (index < currentPin.length) {
+                    indicator.classList.add('bg-purple-500', 'border-purple-500');
+                } else {
+                    indicator.classList.remove('bg-purple-500', 'border-purple-500');
+                }
+            });
+        }
+
+        function updateNewPinIndicators() {
+            newDigitIndicators.forEach((indicator, index) => {
+                if (index < newPin.length) {
+                    indicator.classList.add('bg-purple-500', 'border-purple-500');
+                } else {
+                    indicator.classList.remove('bg-purple-500', 'border-purple-500');
+                }
+            });
+        }
+
+        function switchSection(section) {
+            sections.forEach(sec => {
+                sec.classList.remove('active-section');
+            });
+            
+            document.getElementById(section).classList.add('active-section');
+            currentSection = section;
+        }
+
+        function renderManifestations() {
+            manifestationsList.innerHTML = '';
+            
+            if (appData.manifestations.length === 0) {
+                manifestationsList.innerHTML = `
+                    <div class="witch-card p-8 text-center">
+                        <i class="fas fa-scroll text-4xl text-purple-500 mb-4"></i>
+                        <p class="text-purple-300">У вас пока нет заклинаний. Создайте первое!</p>
+                    </div>
+                `;
+                return;
+            }
+            
+            appData.manifestations.forEach(manifestation => {
+                const manifestationElement = document.createElement('div');
+                manifestationElement.className = 'witch-card p-5';
+                manifestationElement.innerHTML = `
+                    <div class="flex justify-between items-start">
+                        <div class="flex-1">
+                            <h4 class="font-semibold text-lg text-purple-200 mb-2">${manifestation.desire}</h4>
+                            <div class="flex items-center text-sm text-purple-300 mb-3">
+                                <i class="fas fa-heart text-purple-400 mr-1"></i> ${manifestation.emotion}
+                            </div>
+                            <div class="flex items-center text-xs text-purple-400">
+                                <i class="far fa-calendar mr-1"></i> ${manifestation.date}
+                            </div>
+                        </div>
+                        <div class="flex space-x-2 ml-4">
+                            <button class="complete-btn w-8 h-8 rounded-full flex items-center justify-center ${manifestation.completed ? 'bg-green-500 text-white' : 'bg-gray-700 text-purple-300'} transition" data-id="${manifestation.id}">
+                                <i class="fas fa-check text-xs"></i>
+                            </button>
+                            <button class="delete-btn w-8 h-8 rounded-full bg-gray-700 text-purple-300 flex items-center justify-center hover:bg-red-900 hover:text-red-300 transition" data-id="${manifestation.id}">
+                                <i class="fas fa-trash text-xs"></i>
+                            </button>
+                        </div>
+                    </div>
+                `;
+                
+                manifestationsList.appendChild(manifestationElement);
+            });
+            
+            // Добавляем обработчики для кнопок
+            document.querySelectorAll('.complete-btn').forEach(btn => {
+                btn.addEventListener('click', function() {
+                    const id = parseInt(this.getAttribute('data-id'));
+                    toggleManifestationCompletion(id);
+                });
+            });
+            
+            document.querySelectorAll('.delete-btn').forEach(btn => {
+                btn.addEventListener('click', function() {
+                    const id = parseInt(this.getAttribute('data-id'));
+                    deleteManifestation(id);
+                });
+            });
+        }
+
+        function renderBeliefs() {
+            limitingBeliefsList.innerHTML = '';
+            supportiveBeliefsList.innerHTML = '';
+            
+            if (appData.limitingBeliefs.length === 0) {
+                limitingBeliefsList.innerHTML = '<p class="text-purple-400 text-center py-2">Нет ограничивающих убеждений</p>';
+            } else {
+                appData.limitingBeliefs.forEach(belief => {
+                    const beliefElement = document.createElement('li');
+                    beliefElement.className = 'belief-item limiting-belief p-3 rounded-lg flex justify-between items-center';
+                    beliefElement.innerHTML = `
+                        <span class="text-purple-200">${belief.text}</span>
+                        <button class="delete-limiting-btn text-red-400 hover:text-red-300 transition" data-id="${belief.id}">
+                            <i class="fas fa-times"></i>
+                        </button>
+                    `;
+                    limitingBeliefsList.appendChild(beliefElement);
+                });
+            }
+            
+            if (appData.supportiveBeliefs.length === 0) {
+                supportiveBeliefsList.innerHTML = '<p class="text-purple-400 text-center py-2">Нет поддерживающих убеждений</p>';
+            } else {
+                appData.supportiveBeliefs.forEach(belief => {
+                    const beliefElement = document.createElement('li');
+                    beliefElement.className = 'belief-item supporting-belief p-3 rounded-lg flex justify-between items-center';
+                    beliefElement.innerHTML = `
+                        <span class="text-purple-200">${belief.text}</span>
+                        <button class="delete-supportive-btn text-green-400 hover:text-green-300 transition" data-id="${belief.id}">
+                            <i class="fas fa-times"></i>
+                        </button>
+                    `;
+                    supportiveBeliefsList.appendChild(beliefElement);
+                });
+            }
+            
+            // Добавляем обработчики для кнопок удаления
+            document.querySelectorAll('.delete-limiting-btn').forEach(btn => {
+                btn.addEventListener('click', function() {
+                    const id = parseInt(this.getAttribute('data-id'));
+                    deleteLimitingBelief(id);
+                });
+            });
+            
+            document.querySelectorAll('.delete-supportive-btn').forEach(btn => {
+                btn.addEventListener('click', function() {
+                    const id = parseInt(this.getAttribute('data-id'));
+                    deleteSupportiveBelief(id);
+                });
+            });
+        }
+
+        function renderMoodboard() {
+            moodboardGrid.innerHTML = '';
+            
+            const filteredImages = appData.moodboard.filter(img => img.collection === currentCollection);
+            
+            if (filteredImages.length === 0) {
+                moodboardGrid.innerHTML = `
+                    <div class="col-span-2 md:col-span-3 lg:col-span-4 witch-card p-8 text-center">
+                        <i class="fas fa-crystal-ball text-4xl text-purple-500 mb-4"></i>
+                        <p class="text-purple-300">Ваш мудборд пуст. Добавьте первое изображение!</p>
+                    </div>
+                `;
+                return;
+            }
+            
+            filteredImages.forEach(image => {
+                const imageElement = document.createElement('div');
+                imageElement.className = 'moodboard-item bg-gray-800 rounded-xl overflow-hidden shadow-lg';
+                imageElement.innerHTML = `
+                    <div class="relative pb-[100%]">
+                        <img src="${image.data}" class="absolute h-full w-full object-cover" alt="${image.label}">
+                        <button class="absolute top-2 right-2 w-7 h-7 bg-black bg-opacity-50 text-white rounded-full flex items-center justify-center hover:bg-opacity-70 transition delete-image-btn" data-id="${image.id}">
+                            <i class="fas fa-times text-xs"></i>
+                        </button>
+                    </div>
+                    <div class="p-3">
+                        <p class="text-sm text-purple-200 font-medium truncate">${image.label}</p>
+                    </div>
+                `;
+                
+                moodboardGrid.appendChild(imageElement);
+            });
+            
+            // Добавляем обработчики для кнопок удаления
+            document.querySelectorAll('.delete-image-btn').forEach(btn => {
+                btn.addEventListener('click', function() {
+                    const id = parseInt(this.getAttribute('data-id'));
+                    deleteImage(id);
+                });
+            });
+        }
+
+        function renderCollections() {
+            collectionSelect.innerHTML = '';
+            appData.collections.forEach(collection => {
+                const option = document.createElement('option');
+                option.value = collection;
+                option.textContent = collection;
+                collectionSelect.appendChild(option);
+            });
+        }
+
+        function toggleManifestationCompletion(id) {
+            appData.manifestations = appData.manifestations.map(m => {
+                if (m.id === id) {
+                    return { ...m, completed: !m.completed };
+                }
+                return m;
+            });
+            saveAppData();
+            renderManifestations();
+        }
+
+        function deleteManifestation(id) {
+            if (confirm('Вы уверены, что хотите удалить это заклинание?')) {
+                appData.manifestations = appData.manifestations.filter(m => m.id !== id);
+                saveAppData();
+                renderManifestations();
+                showNotification('Заклинание удалено', 'info');
+            }
+        }
+
+        function deleteLimitingBelief(id) {
+            appData.limitingBeliefs = appData.limitingBeliefs.filter(b => b.id !== id);
+            saveAppData();
+            renderBeliefs();
+            showNotification('Ограничивающее убеждение удалено', 'info');
+        }
+
+        function deleteSupportiveBelief(id) {
+            appData.supportiveBeliefs = appData.supportiveBeliefs.filter(b => b.id !== id);
+            saveAppData();
+            renderBeliefs();
+            showNotification('Поддерживающее убеждение удалено', 'info');
+        }
+
+        function deleteImage(id) {
+            if (confirm('Удалить это изображение из мудборда?')) {
+                appData.moodboard = appData.moodboard.filter(img => img.id !== id);
+                saveAppData();
+                renderMoodboard();
+                showNotification('Изображение удалено', 'info');
+            }
+        }
+
+        function saveAppData() {
+            localStorage.setItem('witchManifestationApp', JSON.stringify(appData));
+        }
+
+        function showSuccessMessage() {
+            const existingMessage = document.querySelector('.success-message');
+            if (existingMessage) existingMessage.remove();
+            
+            const message = document.createElement('div');
+            message.className = 'success-message fixed inset-0 flex items-center justify-center bg-black bg-opacity-80 z-50';
+            message.innerHTML = `
+                <div class="text-center">
+                    <svg class="success-checkmark" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 52 52">
+                        <circle class="checkmark-circle" cx="26" cy="26" r="25" fill="none"/>
+                        <path class="checkmark-check" fill="none" d="M14.1 27.2l7.1 7.2 16.7-16.8"/>
+                    </svg>
+                    <p class="text-xl font-semibold witch-font text-purple-200 mt-4">Магический код установлен!</p>
+                </div>
+            `;
+            
+            document.body.appendChild(message);
+            
+            setTimeout(() => {
+                message.remove();
+            }, 1500);
+        }
+
+        function showErrorMessage() {
+            digitIndicators.forEach(indicator => {
+                indicator.classList.add('bg-red-500', 'border-red-500');
+            });
+            
+            setTimeout(() => {
+                digitIndicators.forEach(indicator => {
+                    indicator.classList.remove('bg-red-500', 'border-red-500');
+                });
+            }, 500);
+        }
+
+        function showNotification(message, type) {
+            // Создаем элемент уведомления
+            const notification = document.createElement('div');
+            notification.className = `fixed top-4 right-4 p-4 rounded-xl shadow-lg text-white z-50 transform transition-transform duration-300 translate-x-full ${type === 'success' ? 'bg-green-900' : type === 'error' ? 'bg-red-900' : 'bg-purple-900'}`;
+            notification.innerHTML = `
+                <div class="flex items-center">
+                    <i class="fas fa-${type === 'success' ? 'check-circle' : type === 'error' ? 'exclamation-circle' : 'info-circle'} mr-2"></i>
+                    <span>${message}</span>
+                </div>
+            `;
+            
+            document.body.appendChild(notification);
+            
+            // Показываем уведомление
+            setTimeout(() => {
+                notification.classList.remove('translate-x-full');
+            }, 100);
+            
+            // Скрываем через 3 секунды
+            setTimeout(() => {
+                notification.classList.add('translate-x-full');
+                setTimeout(() => {
+                    document.body.removeChild(notification);
+                }, 300);
+            }, 3000);
+        }
+
+        function createSparkles() {
+            const container = document.querySelector('body');
+            const sparkleCount = 15;
+            
+            for (let i = 0; i < sparkleCount; i++) {
+                const sparkle = document.createElement('div');
+                sparkle.className = 'sparkle';
+                sparkle.style.left = `${Math.random() * 100}%`;
+                sparkle.style.top = `${Math.random() * 100}%`;
+                sparkle.style.animationDelay = `${Math.random() * 3}s`;
+                container.appendChild(sparkle);
+            }
+        }
+    </script>
+</body>
+</html>
